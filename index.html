@@ -1,1485 +1,228 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jhanvi Murarka — AI & Backend Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jhanvi Murarka | AI/ML Engineer & Undergrad Researcher</title>
+<meta name="description" content="Portfolio of Jhanvi Murarka: research on knowledge graphs, adaptive learning and recommender systems, plus software projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      :root {
-        --bg: #0a0a0a;
-        --bg2: #111111;
-        --bg3: #161616;
-        --line: rgba(255, 255, 255, 0.07);
-        --accent: #b44dff;
-        --accent2: #7b6cff;
-        --text: #e8e8e8;
-        --muted: #666;
-        --white: #ffffff;
-        --font-display: "Bebas Neue", sans-serif;
-        --font-body: "DM Sans", sans-serif;
-        --font-mono: "DM Mono", monospace;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: var(--font-body);
-        font-weight: 300;
-        line-height: 1.65;
-        overflow-x: hidden;
-      }
-
-      /* ── NAV ── */
-      nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 100;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 28px 60px;
-        border-bottom: 1px solid transparent;
-        transition:
-          border-color 0.3s,
-          background 0.3s;
-      }
-      nav.scrolled {
-        background: rgba(10, 10, 10, 0.92);
-        backdrop-filter: blur(12px);
-        border-color: var(--line);
-      }
-      .nav-logo {
-        font-family: var(--font-display);
-        font-size: 22px;
-        letter-spacing: 3px;
-        color: var(--white);
-        text-decoration: none;
-      }
-      .nav-logo span {
-        color: var(--accent);
-      }
-      .nav-links {
-        display: flex;
-        gap: 40px;
-        list-style: none;
-      }
-      .nav-links a {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: var(--muted);
-        text-decoration: none;
-        transition: color 0.2s;
-        position: relative;
-      }
-      .nav-links a::after {
-        content: "";
-        position: absolute;
-        bottom: -3px;
-        left: 0;
-        width: 0;
-        height: 1px;
-        background: var(--accent);
-        transition: width 0.3s;
-      }
-      .nav-links a:hover {
-        color: var(--white);
-      }
-      .nav-links a:hover::after {
-        width: 100%;
-      }
-
-      /* ── HERO ── */
-      #hero {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        padding: 0 60px 80px;
-        position: relative;
-        overflow: hidden;
-      }
-      .hero-bg {
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(
-            ellipse 55% 50% at 75% 35%,
-            rgba(180, 77, 255, 0.13) 0%,
-            transparent 65%
-          ),
-          radial-gradient(
-            ellipse 40% 55% at 15% 75%,
-            rgba(123, 108, 255, 0.08) 0%,
-            transparent 65%
-          ),
-          radial-gradient(
-            ellipse 25% 35% at 45% 5%,
-            rgba(180, 77, 255, 0.05) 0%,
-            transparent 60%
-          );
-      }
-      .hero-grid {
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(var(--line) 1px, transparent 1px),
-          linear-gradient(90deg, var(--line) 1px, transparent 1px);
-        background-size: 80px 80px;
-        mask-image: linear-gradient(
-          to bottom,
-          transparent 0%,
-          black 30%,
-          black 70%,
-          transparent 100%
-        );
-      }
-      .hero-label {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 24px;
-        opacity: 0;
-        animation: fadeUp 0.8s 0.2s forwards;
-      }
-      .hero-name {
-        font-family: var(--font-display);
-        font-size: clamp(72px, 12vw, 160px);
-        line-height: 0.9;
-        letter-spacing: 2px;
-        color: var(--white);
-        opacity: 0;
-        animation: fadeUp 0.8s 0.4s forwards;
-      }
-      .hero-name .line2 {
-        color: var(--accent);
-      }
-      .hero-sub {
-        margin-top: 32px;
-        font-size: 15px;
-        color: var(--muted);
-        max-width: 520px;
-        opacity: 0;
-        animation: fadeUp 0.8s 0.6s forwards;
-      }
-      .hero-sub strong {
-        color: var(--text);
-        font-weight: 400;
-      }
-      .hero-cta {
-        margin-top: 48px;
-        display: flex;
-        gap: 20px;
-        align-items: center;
-        opacity: 0;
-        animation: fadeUp 0.8s 0.8s forwards;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 14px 32px;
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        text-decoration: none;
-        border: 1px solid;
-        transition: all 0.25s;
-      }
-      .btn-primary {
-        background: var(--accent);
-        color: #ffffff;
-        border-color: var(--accent);
-      }
-      .btn-primary:hover {
-        background: transparent;
-        color: var(--accent);
-      }
-      .btn-ghost {
-        background: transparent;
-        color: var(--text);
-        border-color: var(--line);
-      }
-      .btn-ghost:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-
-      .hero-scroll {
-        position: absolute;
-        right: 60px;
-        bottom: 80px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-        opacity: 0;
-        animation: fadeUp 0.8s 1.2s forwards;
-      }
-      .hero-scroll span {
-        font-family: var(--font-mono);
-        font-size: 10px;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: var(--muted);
-        writing-mode: vertical-rl;
-      }
-      .scroll-line {
-        width: 1px;
-        height: 60px;
-        background: linear-gradient(to bottom, var(--accent), transparent);
-        animation: scrollPulse 2s infinite;
-      }
-
-      .hero-stats {
-        position: absolute;
-        right: 60px;
-        top: 50%;
-        transform: translateY(-50%);
-        display: flex;
-        flex-direction: column;
-        gap: 32px;
-        opacity: 0;
-        animation: fadeUp 0.8s 1s forwards;
-      }
-      .stat {
-        text-align: right;
-      }
-      .stat-num {
-        font-family: var(--font-display);
-        font-size: 40px;
-        color: var(--white);
-        line-height: 1;
-      }
-      .stat-num span {
-        color: var(--accent);
-      }
-      .stat-label {
-        font-family: var(--font-mono);
-        font-size: 10px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      /* ── SECTION BASE ── */
-      section {
-        padding: 120px 60px;
-        border-top: 1px solid var(--line);
-        position: relative;
-      }
-      .section-tag {
-        font-family: var(--font-mono);
-        font-size: 10px;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 16px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .section-tag::before {
-        content: "";
-        width: 32px;
-        height: 1px;
-        background: var(--accent);
-      }
-      .section-title {
-        font-family: var(--font-display);
-        font-size: clamp(48px, 7vw, 96px);
-        line-height: 0.95;
-        letter-spacing: 1px;
-        color: var(--white);
-      }
-
-      /* ── ABOUT ── */
-      #about {
-        background: var(--bg2);
-      }
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 80px;
-        margin-top: 64px;
-        align-items: start;
-      }
-      .about-text p {
-        font-size: 16px;
-        color: var(--muted);
-        margin-bottom: 20px;
-      }
-      .about-text p strong {
-        color: var(--text);
-        font-weight: 400;
-      }
-      .about-highlight {
-        font-size: 22px !important;
-        color: var(--text) !important;
-        line-height: 1.5 !important;
-      }
-      .about-details {
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-      }
-      .detail-item {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        padding-bottom: 24px;
-        border-bottom: 1px solid var(--line);
-      }
-      .detail-item:last-child {
-        border: none;
-      }
-      .detail-label {
-        font-family: var(--font-mono);
-        font-size: 10px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-      .detail-value {
-        font-size: 15px;
-        color: var(--text);
-      }
-      .detail-value a {
-        color: var(--accent);
-        text-decoration: none;
-      }
-
-      /* ── SKILLS ── */
-      #skills {
-        background: var(--bg);
-      }
-      .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2px;
-        margin-top: 64px;
-      }
-      .skill-cat {
-        background: var(--bg3);
-        padding: 40px;
-        position: relative;
-        overflow: hidden;
-        transition: background 0.3s;
-      }
-      .skill-cat::before {
-        content: attr(data-num);
-        position: absolute;
-        top: -10px;
-        right: 16px;
-        font-family: var(--font-display);
-        font-size: 100px;
-        color: rgba(255, 255, 255, 0.03);
-        pointer-events: none;
-        line-height: 1;
-      }
-      .skill-cat:hover {
-        background: #1c1c1c;
-      }
-      .skill-cat-title {
-        font-family: var(--font-mono);
-        font-size: 10px;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 24px;
-      }
-      .skill-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .skill-tag {
-        padding: 6px 14px;
-        border: 1px solid var(--line);
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--muted);
-        letter-spacing: 1px;
-        transition: all 0.2s;
-      }
-      .skill-cat:hover .skill-tag {
-        border-color: rgba(180, 77, 255, 0.25);
-        color: var(--text);
-      }
-
-      /* ── PROJECTS ── */
-      #projects {
-        background: var(--bg2);
-      }
-      .projects-list {
-        margin-top: 64px;
-      }
-      .project-item {
-        display: grid;
-        grid-template-columns: 80px 1fr auto;
-        align-items: center;
-        gap: 40px;
-        padding: 40px 0;
-        border-bottom: 1px solid var(--line);
-        position: relative;
-        transition: padding-left 0.3s;
-      }
-      .project-item::before {
-        content: "";
-        position: absolute;
-        left: -60px;
-        top: 0;
-        bottom: 0;
-        width: 3px;
-        background: var(--accent);
-        transform: scaleY(0);
-        transform-origin: top;
-        transition: transform 0.3s;
-      }
-      .project-item:hover {
-        padding-left: 20px;
-      }
-      .project-item:hover::before {
-        transform: scaleY(1);
-      }
-      .project-num {
-        font-family: var(--font-display);
-        font-size: 48px;
-        color: var(--line);
-        line-height: 1;
-        transition: color 0.3s;
-      }
-      .project-item:hover .project-num {
-        color: rgba(200, 241, 53, 0.2);
-      }
-      .project-info h3 {
-        font-family: var(--font-display);
-        font-size: 32px;
-        letter-spacing: 1px;
-        color: var(--white);
-        margin-bottom: 8px;
-      }
-      .project-info p {
-        font-size: 14px;
-        color: var(--muted);
-        max-width: 560px;
-      }
-      .project-tech {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin-top: 16px;
-      }
-      .tech-pill {
-        padding: 4px 10px;
-        background: rgba(180, 77, 255, 0.09);
-        border: 1px solid rgba(180, 77, 255, 0.2);
-        font-family: var(--font-mono);
-        font-size: 10px;
-        color: var(--accent);
-        letter-spacing: 1px;
-      }
-      .project-link {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 52px;
-        height: 52px;
-        border: 1px solid var(--line);
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 18px;
-        transition: all 0.2s;
-        flex-shrink: 0;
-      }
-      .project-link:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-        background: rgba(180, 77, 255, 0.06);
-      }
-
-      /* ── EDUCATION ── */
-      #education {
-        background: var(--bg);
-      }
-      .edu-card {
-        margin-top: 64px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0;
-        border: 1px solid var(--line);
-      }
-      .edu-main {
-        padding: 60px;
-        border-right: 1px solid var(--line);
-      }
-      .edu-year {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 3px;
-        color: var(--accent);
-        margin-bottom: 16px;
-      }
-      .edu-degree {
-        font-family: var(--font-display);
-        font-size: 48px;
-        line-height: 1;
-        color: var(--white);
-        margin-bottom: 8px;
-      }
-      .edu-institute {
-        font-size: 15px;
-        color: var(--muted);
-        margin-bottom: 32px;
-      }
-      .gpa-display {
-        display: flex;
-        align-items: baseline;
-        gap: 8px;
-      }
-      .gpa-num {
-        font-family: var(--font-display);
-        font-size: 80px;
-        color: var(--accent);
-        line-height: 1;
-      }
-      .gpa-label {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 2px;
-        color: var(--muted);
-      }
-      .edu-extras {
-        padding: 60px;
-        display: flex;
-        flex-direction: column;
-        gap: 40px;
-      }
-      .extra-item h4 {
-        font-family: var(--font-mono);
-        font-size: 10px;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 12px;
-      }
-      .extra-item p {
-        font-size: 15px;
-        color: var(--text);
-      }
-
-      /* ── CONTACT ── */
-      #contact {
-        background: var(--bg2);
-        min-height: 60vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .contact-inner {
-        max-width: 800px;
-      }
-      .contact-title {
-        font-family: var(--font-display);
-        font-size: clamp(56px, 8vw, 120px);
-        line-height: 0.95;
-        color: var(--white);
-        margin-top: 24px;
-        margin-bottom: 40px;
-      }
-      .contact-title em {
-        color: var(--accent);
-        font-style: normal;
-      }
-      .contact-links {
-        display: flex;
-        gap: 16px;
-        flex-wrap: wrap;
-        margin-bottom: 40px;
-      }
-      .contact-link {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 14px 28px;
-        border: 1px solid var(--line);
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: var(--text);
-        text-decoration: none;
-        transition: all 0.25s;
-      }
-      .contact-link:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-        background: rgba(180, 77, 255, 0.04);
-      }
-      .contact-email {
-        font-family: var(--font-mono);
-        font-size: 14px;
-        color: var(--muted);
-      }
-      .contact-email a {
-        color: var(--accent);
-        text-decoration: none;
-      }
-
-      /* ── FOOTER ── */
-      footer {
-        padding: 32px 60px;
-        border-top: 1px solid var(--line);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      footer p {
-        font-family: var(--font-mono);
-        font-size: 10px;
-        letter-spacing: 2px;
-        color: var(--muted);
-      }
-      .footer-logo {
-        font-family: var(--font-display);
-        font-size: 18px;
-        letter-spacing: 3px;
-        color: var(--muted);
-      }
-      .footer-logo span {
-        color: var(--accent);
-      }
-
-      /* ── MARQUEE ── */
-      .marquee-wrap {
-        overflow: hidden;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        background: var(--bg3);
-        padding: 20px 0;
-      }
-      .marquee-track {
-        display: flex;
-        gap: 60px;
-        animation: marquee 20s linear infinite;
-        width: max-content;
-      }
-      .marquee-track span {
-        font-family: var(--font-display);
-        font-size: 20px;
-        letter-spacing: 4px;
-        color: var(--muted);
-        white-space: nowrap;
-        text-transform: uppercase;
-      }
-      .marquee-track span.accent {
-        color: var(--accent);
-      }
-
-      /* ── ANIMATIONS ── */
-      @keyframes fadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      @keyframes scrollPulse {
-        0%,
-        100% {
-          opacity: 0.4;
-        }
-        50% {
-          opacity: 1;
-        }
-      }
-      @keyframes marquee {
-        from {
-          transform: translateX(0);
-        }
-        to {
-          transform: translateX(-50%);
-        }
-      }
-
-      /* ── REVEAL ── */
-      .reveal {
-        opacity: 0;
-        transform: translateY(40px);
-        transition:
-          opacity 0.7s ease,
-          transform 0.7s ease;
-      }
-      .reveal.visible {
-        opacity: 1;
-        transform: none;
-      }
-
-      /* ── HOVER ACCENT ── */
-    </style>
-  </head>
-  <body>
-    <!-- NAV -->
-    <nav id="nav">
-      <a href="#hero" class="nav-logo">JM<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">Jhanvi<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
     </nav>
+  </div>
+</header>
 
-    <!-- HERO -->
-    <section id="hero">
-      <div class="hero-bg"></div>
-      <div class="hero-grid"></div>
-      <!-- Futuristic background elements -->
-      <canvas
-        id="particles-canvas"
-        style="
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          z-index: 0;
-          opacity: 0.6;
-        "
-      ></canvas>
-      <svg
-        class="hero-deco"
-        viewBox="0 0 900 900"
-        xmlns="http://www.w3.org/2000/svg"
-        style="
-          position: absolute;
-          right: -80px;
-          top: 50%;
-          transform: translateY(-50%);
-          width: 560px;
-          height: 560px;
-          pointer-events: none;
-          z-index: 0;
-          opacity: 0.13;
-        "
-      >
-        <circle
-          cx="450"
-          cy="450"
-          r="380"
-          fill="none"
-          stroke="#b44dff"
-          stroke-width="0.6"
-        />
-        <circle
-          cx="450"
-          cy="450"
-          r="300"
-          fill="none"
-          stroke="#7b6cff"
-          stroke-width="0.4"
-        />
-        <circle
-          cx="450"
-          cy="450"
-          r="220"
-          fill="none"
-          stroke="#b44dff"
-          stroke-width="0.6"
-        />
-        <circle
-          cx="450"
-          cy="450"
-          r="140"
-          fill="none"
-          stroke="#7b6cff"
-          stroke-width="0.4"
-        />
-        <line
-          x1="70"
-          y1="450"
-          x2="830"
-          y2="450"
-          stroke="#b44dff"
-          stroke-width="0.4"
-        />
-        <line
-          x1="450"
-          y1="70"
-          x2="450"
-          y2="830"
-          stroke="#b44dff"
-          stroke-width="0.4"
-        />
-        <line
-          x1="181"
-          y1="181"
-          x2="719"
-          y2="719"
-          stroke="#7b6cff"
-          stroke-width="0.3"
-        />
-        <line
-          x1="719"
-          y1="181"
-          x2="181"
-          y2="719"
-          stroke="#7b6cff"
-          stroke-width="0.3"
-        />
-        <polygon
-          points="450,80 800,650 100,650"
-          fill="none"
-          stroke="#b44dff"
-          stroke-width="0.5"
-        />
-        <polygon
-          points="450,820 100,250 800,250"
-          fill="none"
-          stroke="#7b6cff"
-          stroke-width="0.4"
-        />
-        <circle cx="450" cy="450" r="8" fill="#b44dff" opacity="0.5" />
-        <circle cx="450" cy="70" r="4" fill="#b44dff" opacity="0.7" />
-        <circle cx="450" cy="830" r="4" fill="#7b6cff" opacity="0.7" />
-        <circle cx="70" cy="450" r="4" fill="#b44dff" opacity="0.7" />
-        <circle cx="830" cy="450" r="4" fill="#b44dff" opacity="0.7" />
-      </svg>
-      <!-- Corner HUD elements -->
-      <div
-        style="
-          position: absolute;
-          top: 120px;
-          left: 60px;
-          z-index: 1;
-          opacity: 0.18;
-          pointer-events: none;
-        "
-      >
-        <svg width="120" height="120" viewBox="0 0 120 120">
-          <path
-            d="M0,40 L0,0 L40,0"
-            fill="none"
-            stroke="#b44dff"
-            stroke-width="1.5"
-          />
-          <path
-            d="M80,0 L120,0 L120,40"
-            fill="none"
-            stroke="#b44dff"
-            stroke-width="1.5"
-          />
-          <path
-            d="M0,80 L0,120 L40,120"
-            fill="none"
-            stroke="#b44dff"
-            stroke-width="1.5"
-          />
-          <path
-            d="M80,120 L120,120 L120,80"
-            fill="none"
-            stroke="#b44dff"
-            stroke-width="1.5"
-          />
-          <circle
-            cx="60"
-            cy="60"
-            r="20"
-            fill="none"
-            stroke="#7b6cff"
-            stroke-width="0.8"
-            stroke-dasharray="4 3"
-          />
-          <line
-            x1="60"
-            y1="0"
-            x2="60"
-            y2="120"
-            stroke="#b44dff"
-            stroke-width="0.5"
-            opacity="0.5"
-          />
-          <line
-            x1="0"
-            y1="60"
-            x2="120"
-            y2="60"
-            stroke="#b44dff"
-            stroke-width="0.5"
-            opacity="0.5"
-          />
-        </svg>
-      </div>
-      <!-- Floating hex grid top right -->
-      <svg
-        style="
-          position: absolute;
-          top: 80px;
-          right: 220px;
-          z-index: 0;
-          opacity: 0.07;
-          pointer-events: none;
-        "
-        width="200"
-        height="180"
-        viewBox="0 0 200 180"
-      >
-        <defs>
-          <pattern
-            id="hexPat"
-            x="0"
-            y="0"
-            width="34"
-            height="40"
-            patternUnits="userSpaceOnUse"
-          >
-            <polygon
-              points="17,2 32,11 32,29 17,38 2,29 2,11"
-              fill="none"
-              stroke="#b44dff"
-              stroke-width="1"
-            />
-          </pattern>
-        </defs>
-        <rect width="200" height="180" fill="url(#hexPat)" />
-      </svg>
+<main id="top">
 
-      <div class="hero-stats">
-        <div class="stat">
-          <div class="stat-num">9<span>.73</span></div>
-          <div class="stat-label">CGPA</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">150<span>+</span></div>
-          <div class="stat-label">LeetCode</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">5<span>+</span></div>
-          <div class="stat-label">Projects</div>
-        </div>
-      </div>
-
-      <div class="hero-label">
-        AI Engineer · Backend Systems · Kolkata, India
-      </div>
-      <h1 class="hero-name">
-        JHANVI<br />
-        <span class="line2">MURARKA</span>
-      </h1>
-      <p class="hero-sub">
-        Building <strong>AI-driven systems</strong> using LLMs, knowledge
-        graphs, and adaptive learning frameworks. Designing multi-agent
-        workflows and scalable backend pipelines.
-      </p>
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <a href="#contact" class="btn btn-ghost">Get In Touch</a>
-      </div>
-
-      <div class="hero-scroll">
-        <div class="scroll-line"></div>
-        <span>Scroll</span>
-      </div>
-    </section>
-
-    <!-- MARQUEE -->
-    <div class="marquee-wrap">
-      <div class="marquee-track">
-        <span>LangChain</span><span class="accent">·</span>
-        <span>LangGraph</span><span class="accent">·</span> <span>FastAPI</span
-        ><span class="accent">·</span> <span>Multi-Agent AI</span
-        ><span class="accent">·</span> <span>Knowledge Graphs</span
-        ><span class="accent">·</span> <span>NLP</span
-        ><span class="accent">·</span> <span>React</span
-        ><span class="accent">·</span> <span>MongoDB</span
-        ><span class="accent">·</span> <span>Python</span
-        ><span class="accent">·</span> <span>LLM Pipelines</span
-        ><span class="accent">·</span>
-        <!-- duplicate for seamless loop -->
-        <span>LangChain</span><span class="accent">·</span>
-        <span>LangGraph</span><span class="accent">·</span> <span>FastAPI</span
-        ><span class="accent">·</span> <span>Multi-Agent AI</span
-        ><span class="accent">·</span> <span>Knowledge Graphs</span
-        ><span class="accent">·</span> <span>NLP</span
-        ><span class="accent">·</span> <span>React</span
-        ><span class="accent">·</span> <span>MongoDB</span
-        ><span class="accent">·</span> <span>Python</span
-        ><span class="accent">·</span> <span>LLM Pipelines</span
-        ><span class="accent">·</span>
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="chip"><i class="dot"></i> Open for research internships &amp; AI/ML engineering roles</p>
+      <h1>Jhanvi Murarka<span class="accent">.</span></h1>
+      <p class="role">AI/ML Engineer &amp; Undergrad Researcher</p>
+      <p class="lead">Computer Science (Data Science) student at Heritage Institute of Technology, Kolkata (2023–2027). I work on knowledge graphs, adaptive learning systems, recommender systems and full-stack engineering.</p>
+      <div class="btns">
+        <a class="btn primary" href="#publications">See my research</a>
+        <a class="btn" href="#projects">See my projects</a>
       </div>
     </div>
+    <div class="hero-art" aria-label="Illustrated portrait of Jhanvi among flowers">
+      <span class="hero-spark spark-one" aria-hidden="true">✦</span>
+      <span class="hero-spark spark-two" aria-hidden="true">✳</span>
+      <img src="assets/jhanvi-avatar.png" alt="Cartoon portrait of Jhanvi wearing glasses and a pink shirt, standing among flowers">
+      <span class="hero-caption" aria-hidden="true">building with curiosity</span>
+    </div>
+  </section>
 
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="section-tag">01 — About</div>
-      <h2 class="section-title reveal">WHO I AM</h2>
-      <div class="about-grid reveal">
-        <div class="about-text">
-          <p class="about-highlight">
-            I'm a B.Tech CSE (Data Science) student at Heritage Institute of
-            Technology, Kolkata — passionate about building real-world AI
-            applications that make a difference.
-          </p>
-          <p>
-            My focus lies at the intersection of
-            <strong
-              >large language models, knowledge graphs, and intelligent backend
-              systems</strong
-            >. I design things that don't just work — they adapt, reason, and
-            scale.
-          </p>
-          <p>
-            From full-stack adaptive learning platforms to multi-agent content
-            pipelines, I build end-to-end systems with a clear focus on
-            production-grade architecture and real impact.
-          </p>
+  <!-- PUBLICATIONS -->
+  <section id="publications" class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">01 · Research</p>
+      <h2>Publications &amp; research</h2>
+      <p class="sub">Two papers I authored, and one paper I reproduced. Each has an interactive explainer where available.</p>
+    </div>
+
+    <div class="pubs">
+      <article class="card pub">
+        <p class="tag">Paper · 2026</p>
+        <h3>KG-CARE</h3>
+        <p class="kicker">Knowledge-Graph-Grounded Conversational Adaptive Reasoning Engine for Personalised Education</p>
+        <p>A tutoring engine that grounds an LLM in a prerequisite graph of Data Structures &amp; Algorithms. It interviews the learner, infers mastery, traces a failure back to the missing foundation, and replans the roadmap. In simulation it recovered 50/50 planted root causes; real-learner validation is future work.</p>
+        <ul class="meta"><li>Knowledge graphs</li><li>RAG</li><li>Adaptive learning</li></ul>
+        <div class="links">
+          <a class="btn primary" href="publications/kg-care.html">Open interactive demo →</a>
+          <a class="btn" href="https://drive.google.com/file/d/1evrVhmQHnnPnfjQ4Um8Urn8l_CYnLOwf/view?usp=sharing" target="_blank" rel="noopener">View paper ↗</a>
         </div>
-        <div class="about-details">
-          <div class="detail-item">
-            <span class="detail-label">Location</span>
-            <span class="detail-value">Kolkata, West Bengal, India</span>
-          </div>
-          <div class="detail-item">
-            <span class="detail-label">Email</span>
-            <span class="detail-value"
-              ><a href="mailto:jhanvimurarka@gmail.com"
-                >jhanvimurarka@gmail.com</a
-              ></span
-            >
-          </div>
-          <div class="detail-item">
-            <span class="detail-label">Phone</span>
-            <span class="detail-value">+91 81001 14377</span>
-          </div>
-          <div class="detail-item">
-            <span class="detail-label">Languages</span>
-            <span class="detail-value">English · Hindi · French (Basic)</span>
-          </div>
-          <div class="detail-item">
-            <span class="detail-label">Focus Area</span>
-            <span class="detail-value"
-              >AI Systems · LLM Engineering · Backend Architecture</span
-            >
-          </div>
+      </article>
+
+      <article class="card pub">
+        <p class="tag">Paper · 2025</p>
+        <h3>Semantic Movie Recommender</h3>
+        <p class="kicker">Emotion-Aware Movie Recommendation Using a Transformer-Based Deep Learning Approach</p>
+        <p>Explores emotion-aware movie recommendations using transformer-based deep learning and affective modelling, moving beyond popularity and genre tags.</p>
+        <ul class="meta"><li>NLP</li><li>Transformers</li><li>Recommender systems</li></ul>
+        <div class="links">
+          <a class="btn primary" href="https://link.springer.com/chapter/10.1007/978-3-032-15621-1_21" target="_blank" rel="noopener">Read the paper ↗</a>
         </div>
+      </article>
+
+      <article class="card pub">
+        <p class="tag alt">Reproduction · 2026</p>
+        <h3>From Noise to Diversity</h3>
+        <p class="kicker">Reproducing random embedding injection in LLM reasoning</p>
+        <p>A reproduction of work by Kim et al. (NeurIPS 2026). Appending random vectors in embedding space flattens early token probabilities, so repeated attempts explore more reasoning paths and can cover more correct solutions.</p>
+        <ul class="meta"><li>LLM reasoning</li><li>Reproduction</li><li>Sampling</li></ul>
+        <div class="links">
+          <a class="btn primary" href="publications/noise-to-diversity.html">Open interactive explainer →</a>
+          <a class="btn" href="https://huggingface.co/spaces/jmurarka/rsp-repro-2605.11936-results" target="_blank" rel="noopener">View reproduction results ↗</a>
+          <a class="btn" href="https://arxiv.org/abs/2605.11936" target="_blank" rel="noopener">Original paper ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">02 · Build</p>
+      <h2>Projects</h2>
+      <p class="sub">Selected projects across AI, research, education, and full-stack engineering.</p>
+      <p class="sub"><a href="#experience">See work experience ↓</a></p>
+    </div>
+
+    <div class="grid">
+      <article class="card proj">
+        <p class="tag alt">AI · Education</p>
+        <h3>Sahayak — Voice-First AI Whiteboard Tutor</h3>
+        <p>A multilingual math tutor that reads a student's whiteboard work, finds the earliest mistake, and adds hints without giving away the answer. Supports live voice and English, Hindi, Hinglish, Bengali, and Tamil.</p>
+        <ul class="meta"><li>Next.js</li><li>TypeScript</li><li>Gemini Live</li><li>Whisper</li></ul>
+        <div class="links">
+          <a class="btn primary" href="https://sahayak-inky.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="btn" href="https://github.com/jmurarka/Sahayak" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card proj">
+        <p class="tag">AI · Document security</p>
+        <h3>SākshyaChain</h3>
+        <p>Architecture for secure document intelligence: on-chain tamper proofs with privacy-preserving semantic search and role-based access.</p>
+        <ul class="meta"><li>Solidity</li><li>Vector search</li><li>React</li></ul>
+        <div class="links"><a class="btn" href="https://github.com/jmurarka/SakshyaChain" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </article>
+
+      <article class="card proj">
+        <p class="tag">AI · Learning systems</p>
+        <h3>ConnectCare</h3>
+        <p>A role-based learning and career platform with personalized competency roadmaps, trainee assessments, trainer oversight, and admin governance.</p>
+        <ul class="meta"><li>React</li><li>FastAPI</li><li>Knowledge graphs</li><li>Gemini RAG</li></ul>
+        <div class="links"><a class="btn" href="https://github.com/jmurarka/ConnectCare" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </article>
+
+      <article class="card proj">
+        <p class="tag">Research · AI education</p>
+        <h3>KG-CARE</h3>
+        <p>A knowledge-graph-grounded tutoring engine that infers learner mastery, traces mistakes to missing prerequisites, and replans a personalized learning roadmap.</p>
+        <ul class="meta"><li>Knowledge graphs</li><li>RAG</li><li>Adaptive learning</li></ul>
+        <div class="links">
+          <a class="btn primary" href="publications/kg-care.html">Interactive demo →</a>
+          <a class="btn" href="https://drive.google.com/file/d/1evrVhmQHnnPnfjQ4Um8Urn8l_CYnLOwf/view?usp=sharing" target="_blank" rel="noopener">Paper ↗</a>
+        </div>
+      </article>
+
+      <article class="card proj">
+        <p class="tag">Distributed systems</p>
+        <h3>Cosmic Queue</h3>
+        <p>A distributed task queue with prioritized jobs, concurrent workers, retries, crash recovery, and a real-time dashboard.</p>
+        <ul class="meta"><li>Node.js</li><li>WebSockets</li><li>SQLite</li><li>Express</li></ul>
+        <div class="links"><a class="btn" href="https://github.com/jmurarka/distributed-task-queue" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </article>
+
+      <article class="card proj">
+        <p class="tag alt">AI · Talent intelligence</p>
+        <h3>TalentMind AI — Candidate Discovery &amp; Reranking Engine</h3>
+        <p>A CPU-only two-phase pipeline that ranks 100,000+ candidate profiles in under 3 seconds after offline precomputation, with no external API calls at ranking time. Multi-path recall narrows the pool to about 2,400 profiles using semantic, career-trajectory, and behavioral signals; validated with 18 Pytest tests.</p>
+        <ul class="meta"><li>Python</li><li>Embeddings</li><li>Reranking</li><li>Pytest</li></ul>
+        <div class="links">
+          <a class="btn primary" href="https://huggingface.co/spaces/jmurarka/redrob-ranker-sandbox" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="btn" href="https://github.com/jmurarka/redrob-ranker" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card proj">
+        <p class="tag">AI · Content creation</p>
+        <h3>AI Content Creation Engine</h3>
+        <p>Turns rough technical notes into structured articles, threads and flashcards through a multi-step prompt pipeline.</p>
+        <ul class="meta"><li>Python</li><li>FastAPI</li><li>LangChain</li><li>React</li></ul>
+        <div class="links"><a class="btn" href="https://github.com/jmurarka/ai-multiagent-content-generator" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </article>
+
+      <article class="card proj">
+        <p class="tag">Recommender systems</p>
+        <h3>Semantic Book Recommender</h3>
+        <p>Search for books by mood and theme in plain language, using sentence-transformer embeddings and a Gradio interface.</p>
+        <ul class="meta"><li>Hugging Face</li><li>LangChain</li><li>Gradio</li></ul>
+        <div class="links"><a class="btn" href="https://github.com/jmurarka/BOOK-RECOMMENDER" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </article>
+
+      <article class="card proj">
+        <p class="tag">Collaboration · Analytics</p>
+        <h3>R Collab</h3>
+        <p>A collaborative statistical computing workspace bridging R and Python, with synced editing and reproducible environments.</p>
+        <ul class="meta"><li>R</li><li>Python</li><li>React</li><li>Docker</li></ul>
+        <div class="links"><a class="btn" href="https://github.com/jmurarka/Collab_R" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </article>
+
+      <article class="card proj">
+        <p class="tag">AI · Media</p>
+        <h3>Fake AI News</h3>
+        <p>Explores how AI can help detect and assess misleading news content.</p>
+        <ul class="meta"><li>AI</li><li>News</li><li>Media literacy</li></ul>
+        <div class="links"><a class="btn" href="https://github.com/jmurarka/fake-ai-news" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">03 · Experience</p>
+      <h2>Work experience</h2>
+    </div>
+    <article class="card proj">
+      <p class="tag alt">Internship · Jul–Aug 2026</p>
+      <h3>Touchpay India — Trading Systems</h3>
+      <p>Software engineering intern on high-throughput trading and payment workflows: backend latency, transaction integrity, and reliability.</p>
+      <ul class="meta"><li>Python</li><li>Node.js</li><li>PostgreSQL</li><li>Redis</li></ul>
+    </article>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap">
+    <div class="card contact">
+      <p class="eyebrow">04 · Contact</p>
+      <h2>Let's talk.</h2>
+      <p>I'm looking for research internships and AI/ML engineering roles. The best way to reach me is LinkedIn.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/jhanvi-murarka/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/jmurarka/jhanvimurarka" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://leetcode.com/u/jmurarka/" target="_blank" rel="noopener">LeetCode ↗</a>
       </div>
-    </section>
+    </div>
+  </section>
+</main>
 
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="section-tag">02 — Skills</div>
-      <h2 class="section-title reveal">WHAT I USE</h2>
-      <div class="skills-grid reveal">
-        <div class="skill-cat" data-num="01">
-          <div class="skill-cat-title">Languages</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">R</span>
-          </div>
-        </div>
-        <div class="skill-cat" data-num="02">
-          <div class="skill-cat-title">AI &amp; LLM Systems</div>
-          <div class="skill-tags">
-            <span class="skill-tag">LangChain</span>
-            <span class="skill-tag">LangGraph</span>
-            <span class="skill-tag">Multi-Agent</span>
-            <span class="skill-tag">NLP</span>
-            <span class="skill-tag">Hugging Face</span>
-          </div>
-        </div>
-        <div class="skill-cat" data-num="03">
-          <div class="skill-cat-title">Backend</div>
-          <div class="skill-tags">
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">REST APIs</span>
-          </div>
-        </div>
-        <div class="skill-cat" data-num="04">
-          <div class="skill-cat-title">Frontend</div>
-          <div class="skill-tags">
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">Next.js</span>
-            <span class="skill-tag">HTML</span>
-            <span class="skill-tag">CSS</span>
-          </div>
-        </div>
-        <div class="skill-cat" data-num="05">
-          <div class="skill-cat-title">Databases</div>
-          <div class="skill-tags">
-            <span class="skill-tag">PostgreSQL</span>
-            <span class="skill-tag">MongoDB</span>
-          </div>
-        </div>
-        <div class="skill-cat" data-num="06">
-          <div class="skill-cat-title">Tools &amp; Infra</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">GitHub</span>
-            <span class="skill-tag">Vercel</span>
-            <span class="skill-tag">JSON</span>
-            <span class="skill-tag">API Integration</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="section-tag">03 — Projects</div>
-      <h2 class="section-title reveal">WHAT I'VE<br />BUILT</h2>
-      <div class="projects-list">
-        <div class="project-item reveal">
-          <div class="project-num">01</div>
-          <div class="project-info">
-            <h3>Adaptive Learning System</h3>
-            <p>
-              Full-stack platform handling 20+ concepts with dynamic roadmap
-              updates and sub-second API response times. Knowledge-graph
-              reasoning and interview-driven mastery inference for content
-              adaptation.
-            </p>
-            <div class="project-tech">
-              <span class="tech-pill">Knowledge Graphs</span>
-              <span class="tech-pill">REST APIs</span>
-              <span class="tech-pill">MongoDB</span>
-              <span class="tech-pill">Python</span>
-            </div>
-          </div>
-          <a
-            href="https://github.com/jmurarka/adaptive-system"
-            class="project-link"
-            title="View on GitHub"
-            >↗</a
-          >
-        </div>
-
-        <div class="project-item reveal">
-          <div class="project-num">02</div>
-          <div class="project-info">
-            <h3>AI Multi-Agent Content Generator</h3>
-            <p>
-              LangChain + LangGraph multi-agent system with modular pipelines
-              for research, drafting, and refinement. Scalable agent
-              communication architecture for production-style AI pipelines.
-            </p>
-            <div class="project-tech">
-              <span class="tech-pill">LangChain</span>
-              <span class="tech-pill">LangGraph</span>
-              <span class="tech-pill">Multi-Agent</span>
-              <span class="tech-pill">Python</span>
-            </div>
-          </div>
-          <a
-            href="https://github.com/jmurarka/ai-multiagent-content-generator"
-            class="project-link"
-            title="View on GitHub"
-            >↗</a
-          >
-        </div>
-
-        <div class="project-item reveal">
-          <div class="project-num">03</div>
-          <div class="project-info">
-            <h3>Blog-to-Voice AI Application</h3>
-            <p>
-              FastAPI backend integrating LLM pipelines and TTS APIs for
-              real-time text-to-speech conversion. Asynchronous processing
-              pipeline transforming blog content into audio output.
-            </p>
-            <div class="project-tech">
-              <span class="tech-pill">FastAPI</span>
-              <span class="tech-pill">LLM Pipeline</span>
-              <span class="tech-pill">TTS API</span>
-              <span class="tech-pill">Async</span>
-            </div>
-          </div>
-          <a
-            href="https://github.com/jmurarka/blog-to-voice-agent"
-            class="project-link"
-            title="View on GitHub"
-            >↗</a
-          >
-        </div>
-
-        <div class="project-item reveal">
-          <div class="project-num">04</div>
-          <div class="project-info">
-            <h3>Sentiment-Based Book Recommender</h3>
-            <p>
-              NLP pipeline using Hugging Face APIs for sentiment classification
-              and recommendation generation. Interactive Gradio frontend with
-              real-time inference and REST API integration.
-            </p>
-            <div class="project-tech">
-              <span class="tech-pill">Hugging Face</span>
-              <span class="tech-pill">NLP</span>
-              <span class="tech-pill">Gradio</span>
-              <span class="tech-pill">REST API</span>
-            </div>
-          </div>
-          <a
-            href="https://github.com/jmurarka/BOOK-RECOMMENDER"
-            class="project-link"
-            title="View on GitHub"
-            >↗</a
-          >
-        </div>
-
-        <div class="project-item reveal">
-          <div class="project-num">05</div>
-          <div class="project-info">
-            <h3>R Shiny Data Analysis App</h3>
-            <p>
-              Collaborative data analysis dashboard using R Shiny, ggplot2, and
-              caret for ML-based predictions. User-friendly interface enabling
-              non-technical users to perform data analysis workflows.
-            </p>
-            <div class="project-tech">
-              <span class="tech-pill">R Shiny</span>
-              <span class="tech-pill">ggplot2</span>
-              <span class="tech-pill">caret</span>
-              <span class="tech-pill">ML</span>
-            </div>
-          </div>
-          <a
-            href="https://github.com/jmurarka/BOOK-RECOMMENDER"
-            class="project-link"
-            title="View on GitHub"
-            >↗</a
-          >
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education">
-      <div class="section-tag">04 — Education</div>
-      <h2 class="section-title reveal">WHERE I<br />STUDY</h2>
-      <div class="edu-card reveal">
-        <div class="edu-main">
-          <div class="edu-year">2023 — 2027</div>
-          <div class="edu-degree">B.Tech<br />CSE</div>
-          <div class="edu-institute">
-            Heritage Institute of Technology, Kolkata<br />Specialisation: Data
-            Science
-          </div>
-          <div class="gpa-display">
-            <div class="gpa-num">9.42</div>
-            <div class="gpa-label">CGPA</div>
-          </div>
-        </div>
-        <div class="edu-extras">
-          <div class="extra-item">
-            <h4>Competitive Programming</h4>
-            <p>
-              150+ problems solved on LeetCode across data structures,
-              algorithms, and system design patterns.
-            </p>
-          </div>
-          <div class="extra-item">
-            <h4>Core Focus Areas</h4>
-            <p>
-              Artificial Intelligence · Machine Learning · Database Systems ·
-              Software Engineering · NLP
-            </p>
-          </div>
-          <div class="extra-item">
-            <h4>Languages Known</h4>
-            <p>English (Fluent) · Hindi (Native) · French (Basic)</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="section-tag">05 — Contact</div>
-      <div class="contact-inner">
-        <h2 class="contact-title reveal">
-          LET'S<br />BUILD<br /><em>TOGETHER.</em>
-        </h2>
-        <div class="contact-links reveal">
-          <a href="mailto:jhanvimurarka@gmail.com" class="contact-link">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-              />
-              <polyline points="22,6 12,13 2,6" />
-            </svg>
-            Email Me
-          </a>
-          <a href="https://linkedin.com" target="_blank" class="contact-link">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-              />
-              <rect x="2" y="9" width="4" height="12" />
-              <circle cx="4" cy="4" r="2" />
-            </svg>
-            LinkedIn
-          </a>
-          <a href="https://github.com" target="_blank" class="contact-link">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-              />
-            </svg>
-            GitHub
-          </a>
-        </div>
-        <p class="contact-email reveal">
-          Or reach me directly at
-          <a href="mailto:jhanvimurarka@gmail.com">jhanvimurarka@gmail.com</a>
-        </p>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-      <p>© 2024 Jhanvi Murarka — All rights reserved</p>
-      <div class="footer-logo">JM<span>.</span></div>
-      <p>Kolkata, India</p>
-    </footer>
-
-    <script>
-      // Particle canvas
-      const canvas = document.getElementById("particles-canvas");
-      const ctx = canvas.getContext("2d");
-      let W,
-        H,
-        particles = [];
-      function resize() {
-        W = canvas.width = canvas.offsetWidth;
-        H = canvas.height = canvas.offsetHeight;
-      }
-      resize();
-      window.addEventListener("resize", resize);
-      const COLORS = ["#b44dff", "#7b6cff", "#d480ff", "#9d6fff"];
-      for (let i = 0; i < 55; i++) {
-        particles.push({
-          x: Math.random() * 1400,
-          y: Math.random() * 900,
-          r: Math.random() * 1.4 + 0.3,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: (Math.random() - 0.5) * 0.25,
-          color: COLORS[Math.floor(Math.random() * COLORS.length)],
-          alpha: Math.random() * 0.5 + 0.2,
-        });
-      }
-      function drawParticles() {
-        ctx.clearRect(0, 0, W, H);
-        // draw connecting lines
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 130) {
-              ctx.beginPath();
-              ctx.strokeStyle = `rgba(180,77,255,${0.08 * (1 - dist / 130)})`;
-              ctx.lineWidth = 0.5;
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.stroke();
-            }
-          }
-        }
-        particles.forEach((p) => {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = p.alpha;
-          ctx.fill();
-          ctx.globalAlpha = 1;
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0) p.x = W;
-          if (p.x > W) p.x = 0;
-          if (p.y < 0) p.y = H;
-          if (p.y > H) p.y = 0;
-        });
-        requestAnimationFrame(drawParticles);
-      }
-      drawParticles();
-
-      // Animated scanning line on hero
-      const heroEl = document.getElementById("hero");
-      const scanLine = document.createElement("div");
-      scanLine.style.cssText = `position:absolute;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(180,77,255,0.3),transparent);pointer-events:none;z-index:1;animation:scanMove 6s linear infinite;`;
-      heroEl.appendChild(scanLine);
-      const scanStyle = document.createElement("style");
-      scanStyle.textContent = `@keyframes scanMove{0%{top:0%;opacity:0}10%{opacity:1}90%{opacity:0.4}100%{top:100%;opacity:0}}`;
-      document.head.appendChild(scanStyle);
-      const nav = document.getElementById("nav");
-      window.addEventListener("scroll", () => {
-        nav.classList.toggle("scrolled", window.scrollY > 60);
-      });
-
-      // Scroll reveal
-      const reveals = document.querySelectorAll(".reveal");
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e, i) => {
-            if (e.isIntersecting) {
-              e.target.style.transitionDelay = (i % 4) * 0.1 + "s";
-              e.target.classList.add("visible");
-            }
-          });
-        },
-        { threshold: 0.1 },
-      );
-      reveals.forEach((r) => io.observe(r));
-    </script>
-  </body>
+<footer class="wrap foot">© <span id="yr">2026</span> Jhanvi Murarka · Kolkata, India</footer>
+<script src="script.js"></script>
+</body>
 </html>
